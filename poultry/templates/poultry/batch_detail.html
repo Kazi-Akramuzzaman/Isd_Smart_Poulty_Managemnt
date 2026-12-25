@@ -1,0 +1,688 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ batch.code }} | SmartPoultry</title>
+
+    <link rel="stylesheet" href="{% static 'poultry/css/dashboard.css' %}">
+
+    <link rel="stylesheet" href="{% static 'poultry/css/batch_detail.css' %}">
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         Navigation
+         ===================================================== -->
+
+    <header class="dashboard-navbar">
+
+        <div class="container nav-container">
+
+            <a href="{% url 'home' %}" class="brand">
+
+                <span class="brand-icon">
+                    🐔
+                </span>
+
+                <span>
+                    SmartPoultry
+                </span>
+
+            </a>
+
+
+            <nav class="nav-links">
+
+                <a href="{% url 'dashboard' %}">
+                    Dashboard
+                </a>
+
+                <a href="{% url 'farm_list' %}">
+                    Farms
+                </a>
+
+                <a href="{% url 'batch_list' %}" class="active">
+                    Batches
+                </a>
+
+                <a href="{% url 'home' %}">
+                    Home
+                </a>
+
+                <a href="{% url 'logout' %}" class="logout-link">
+                    Logout
+                </a>
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- =====================================================
+         Main Content
+         ===================================================== -->
+
+    <main class="dashboard-main">
+
+        <div class="container">
+
+
+            <!-- =================================================
+                 Batch Header
+                 ================================================= -->
+
+            <section class="dashboard-hero">
+
+                <div>
+
+                    <span class="hero-badge">
+                        🐣 Batch Details
+                    </span>
+
+                    <h1>
+                        {{ batch.code }}
+                    </h1>
+
+                    <p>
+                        View information about this poultry batch.
+                    </p>
+
+                </div>
+
+
+                <div class="quick-actions">
+
+
+                    <a href="{% url 'batch_list' %}" class="secondary-button">
+                        ← Back to Batches
+                    </a>
+
+
+                    <a href="{% url 'batch_edit' batch.id %}" class="primary-button">
+                        Edit Batch
+                    </a>
+
+
+                    <a href="{% url 'daily_record_create' batch.id %}" class="primary-button">
+                        + Add Daily Record
+                    </a>
+
+
+                    <a href="{% url 'egg_production_create' batch.id %}" class="primary-button">
+                        🥚 Add Egg Production
+                    </a>
+
+
+                    <form method="post" action="{% url 'batch_toggle_status' batch.id %}">
+
+                        {% csrf_token %}
+
+                        {% if batch.is_active %}
+
+                        <button type="submit" class="secondary-button">
+                            Mark as Inactive
+                        </button>
+
+                        {% else %}
+
+                        <button type="submit" class="primary-button">
+                            ▶ Mark as Active
+                        </button>
+
+                        {% endif %}
+
+                    </form>
+
+
+                    <a href="{% url 'batch_delete' batch.id %}" class="secondary-button">
+                        Delete Batch
+                    </a>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 Batch Information
+                 ================================================= -->
+
+            <section class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Batch Information
+                        </h2>
+
+                        <p>
+                            Basic information about this poultry batch.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-grid">
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Farm
+                        </span>
+
+                        <strong>
+                            {{ batch.farm.name }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Poultry Type
+                        </span>
+
+                        <strong>
+                            {{ batch.get_poultry_type_display }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Start Date
+                        </span>
+
+                        <strong>
+                            {{ batch.start_date }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Initial Birds
+                        </span>
+
+                        <strong>
+                            {{ batch.initial_bird_count }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Status
+                        </span>
+
+                        <strong>
+
+                            {% if batch.is_active %}
+                            Active
+                            {% else %}
+                            Inactive
+                            {% endif %}
+
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 Purchase Details
+                 ================================================= -->
+
+            <section class="section-card">
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Purchase Details
+                        </h2>
+
+                        <p>
+                            Initial purchase information for this batch.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="info-grid">
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Birds Purchased
+                        </span>
+
+                        <strong>
+                            {{ batch.initial_bird_count }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="info-item">
+
+                        <span class="info-label">
+                            Purchase Price Per Bird
+                        </span>
+
+                        <strong>
+                            {{ batch.purchase_price_per_bird }}
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+            </section>
+
+
+            <!-- =================================================
+                 Daily Records
+                 ================================================= -->
+
+            <section class="section-card">
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Daily Records
+                        </h2>
+
+                        <p>
+                            Daily feed, water, health and medicine records.
+                        </p>
+
+                    </div>
+
+
+                    <a href="{% url 'daily_record_create' batch.id %}" class="primary-button">
+                        + Add Record
+                    </a>
+
+                </div>
+
+
+                {% if daily_records %}
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Feed (kg)
+                                </th>
+
+                                <th>
+                                    Water (L)
+                                </th>
+
+                                <th>
+                                    Dead
+                                </th>
+
+                                <th>
+                                    Sick
+                                </th>
+
+                                <th>
+                                    Medicine
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for record in daily_records %}
+
+                            <tr>
+
+                                <td>
+                                    {{ record.record_date }}
+                                </td>
+
+                                <td>
+                                    {{ record.feed_amount_kg }}
+                                </td>
+
+                                <td>
+                                    {{ record.water_liters }}
+                                </td>
+
+                                <td>
+                                    {{ record.dead_count }}
+                                </td>
+
+                                <td>
+                                    {{ record.sick_count }}
+                                </td>
+
+                                <td>
+
+                                    {% if record.medicine_used %}
+                                    Yes
+                                    {% else %}
+                                    No
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td class="table-actions">
+
+                                    <a href="{% url 'daily_record_detail' record.id %}" class="secondary-button">
+                                        View
+                                    </a>
+
+
+                                    <a href="{% url 'daily_record_edit' record.id %}" class="secondary-button">
+                                        Edit
+                                    </a>
+
+
+                                    <a href="{% url 'daily_record_delete' record.id %}" class="secondary-button">
+                                        Delete
+                                    </a>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                {% else %}
+
+
+                <div class="empty-state">
+
+                    <h3>
+                        No Daily Records Yet
+                    </h3>
+
+                    <p>
+                        Start recording daily activity for this batch.
+                    </p>
+
+                    <a href="{% url 'daily_record_create' batch.id %}" class="primary-button">
+                        + Add First Record
+                    </a>
+
+                </div>
+
+
+                {% endif %}
+
+
+            </section>
+
+
+            <!-- =================================================
+                 Egg Production
+                 ================================================= -->
+
+            <section class="section-card">
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Egg Production
+                        </h2>
+
+                        <p>
+                            Daily egg production and damaged egg records for this batch.
+                        </p>
+
+                    </div>
+
+
+                    <a href="{% url 'egg_production_create' batch.id %}" class="primary-button">
+                        + Add Egg Production
+                    </a>
+
+                </div>
+
+
+                {% if egg_productions %}
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>
+                                    Date
+                                </th>
+
+                                <th>
+                                    Total Eggs
+                                </th>
+
+                                <th>
+                                    Damaged Eggs
+                                </th>
+
+                                <th>
+                                    Good Eggs
+                                </th>
+
+                                <th>
+                                    Notes
+                                </th>
+
+                                <th>
+                                    Actions
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            {% for production in egg_productions %}
+
+                            <tr>
+
+                                <td>
+                                    {{ production.production_date }}
+                                </td>
+
+
+                                <td>
+                                    {{ production.egg_count }}
+                                </td>
+
+
+                                <td>
+                                    {{ production.damaged_egg_count }}
+                                </td>
+
+
+                                <td>
+                                    {{ production.good_egg_count }}
+                                </td>
+
+
+                                <td>
+
+                                    {% if production.notes %}
+
+                                    {{ production.notes }}
+
+                                    {% else %}
+
+                                    —
+
+                                    {% endif %}
+
+                                </td>
+
+
+                                <td class="table-actions">
+
+
+                                    <a href="{% url 'egg_production_edit' production.id %}" class="secondary-button">
+                                        Edit
+                                    </a>
+
+
+                                    <a href="{% url 'egg_production_delete' production.id %}" class="secondary-button">
+                                        Delete
+                                    </a>
+
+
+                                </td>
+
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                {% else %}
+
+
+                <div class="empty-state">
+
+                    <h3>
+                        No Egg Production Records Yet
+                    </h3>
+
+                    <p>
+                        Start recording egg production for this batch.
+                    </p>
+
+                    <a href="{% url 'egg_production_create' batch.id %}" class="primary-button">
+                        + Add First Egg Record
+                    </a>
+
+                </div>
+
+
+                {% endif %}
+
+
+            </section>
+
+
+            <!-- =================================================
+                 Batch Notes
+                 ================================================= -->
+
+            {% if batch.notes %}
+
+            <section class="section-card">
+
+
+                <div class="section-header">
+
+                    <div>
+
+                        <h2>
+                            Notes
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="notes-content">
+
+                    {{ batch.notes|linebreaks }}
+
+                </div>
+
+
+            </section>
+
+            {% endif %}
+
+
+        </div>
+
+    </main>
+
+
+</body>
+
+</html>
