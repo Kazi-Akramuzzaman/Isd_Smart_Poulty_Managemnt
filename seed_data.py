@@ -55,7 +55,7 @@ b2, _ = Batch.objects.get_or_create(
     }
 )
 
-# 3. Create Daily Records
+# 3. Create_Daily_Records
 today = datetime.date.today()
 for i in range(7):
     d = today - datetime.timedelta(days=i)
